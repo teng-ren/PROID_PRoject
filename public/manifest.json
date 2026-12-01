@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Calm Web Support",
+  "version": "0.1.0",
+  "description": "Block distracting websites and contact support with a private screenshot report.",
+  "action": {
+    "default_title": "Calm Web Support",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://identitytoolkit.googleapis.com/*",
+    "https://securetoken.googleapis.com/*",
+    "https://firestore.googleapis.com/*",
+    "https://firebasestorage.googleapis.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "blocked_sites",
+        "enabled": true,
+        "path": "blocked-sites.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function staff() {
+      return signedIn() && request.auth.token.staff == true;
+    }
+
+    function ownsReport(reportId) {
+      return signedIn()
+        && get(/databases/$(database)/documents/reports/$(reportId)).data.ownerUid == request.auth.uid;
+    }
+
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          "ownerUid", "details", "pageUrl", "pageTitle", "screenshotPath",
+          "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == "open"
+        && request.resource.data.details is string
+        && request.resource.data.details.size() > 0
+        && request.resource.data.details.size() <= 4000
+        && request.resource.data.pageUrl is string
+        && request.resource.data.pageUrl.size() <= 2048
+        && request.resource.data.pageTitle is string
+        && request.resource.data.pageTitle.size() <= 500;
+      allow get: if staff() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow list: if staff();
+      allow update, delete: if staff();
+
+      match /messages/{messageId} {
+        allow read: if staff() || ownsReport(reportId);
+        allow create: if (
+          ownsReport(reportId)
+          && request.resource.data.authorRole == "visitor"
+          && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
+        ) || (
+          staff()
+          && request.resource.data.authorRole == "staff"
+          && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
+          && ownsReport(reportId)
+        );
+        allow update, delete: if staff();
+      }
+    }
+  }
+}

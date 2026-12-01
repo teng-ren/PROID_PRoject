@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New support report</title>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">SUPPORT</p>
+        <h1>Tell us what happened</h1>
+        <p>Your selected screenshot stays in this browser until you submit or discard it.</p>
+      </header>
+      <form id="report-form" class="card">
+        <img id="screenshot" class="screenshot" alt="Selected screen area preview" />
+        <label for="details">What would you like help with?</label>
+        <textarea id="details" rows="5" maxlength="4000" required></textarea>
+        <p id="moderation" class="moderation" aria-live="polite"></p>
+        <div class="actions">
+          <button type="submit">Send report</button>
+          <button id="discard" class="secondary" type="button">Discard screenshot</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+      <section id="chat-panel" class="card hidden">
+        <h2>Talk to support</h2>
+        <p>Your report has been sent. A staff member can reply in this chat.</p>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chat-form">
+          <label for="message">Message support</label>
+          <textarea id="message" rows="3" maxlength="2000" required></textarea>
+          <p id="chat-moderation" class="moderation" aria-live="polite"></p>
+          <button type="submit">Send message</button>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/src/report.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support staff inbox</title>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">STAFF PORTAL</p>
+        <h1>Support inbox</h1>
+        <p>Sign in with an authorized staff account to view and reply to reports.</p>
+      </header>
+      <section class="card">
+        <form id="login-form">
+          <label for="email">Staff email</label>
+          <input id="email" type="email" autocomplete="username" required />
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required />
+          <button type="submit">Sign in</button>
+        </form>
+        <button id="sign-out" class="secondary hidden" type="button">Sign out</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+      <section id="inbox" class="inbox"></section>
+    </main>
+    <script type="module" src="/src/staff.ts"></script>
+  </body>
+</html>

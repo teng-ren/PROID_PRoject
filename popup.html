@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calm Web Support</title>
+  </head>
+  <body>
+    <main class="panel">
+      <header>
+        <p class="eyebrow">CALM WEB SUPPORT</p>
+        <h1>Your browsing, your boundaries</h1>
+      </header>
+      <section class="card">
+        <h2>Blocked websites</h2>
+        <form id="block-form">
+          <label for="domain">Website domain</label>
+          <div class="inline-form">
+            <input id="domain" name="domain" placeholder="example.com" autocomplete="off" required />
+            <button type="submit">Add</button>
+          </div>
+        </form>
+        <ul id="blocked-list" class="blocked-list"></ul>
+      </section>
+      <section class="card">
+        <h2>Report something</h2>
+        <p>Select a screen area to attach it to a support report. You can review it before sending.</p>
+        <button id="select-area" class="secondary" type="button">Select screen area</button>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p class="fine-print">Screenshots are only captured after you choose an area.</p>
+    </main>
+    <script type="module" src="/src/popup.ts"></script>
+  </body>
+</html>
